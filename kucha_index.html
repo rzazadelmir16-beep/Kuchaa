@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KuchaCraft - Minecraft Server</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f4f4f4;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        nav {
+            background: #333;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: #667eea;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(102, 126, 234, 0.8), rgba(118, 75, 162, 0.8)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23667eea" width="1200" height="600"/></svg>');
+            background-size: cover;
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            margin: 2rem 0;
+            border-radius: 10px;
+        }
+        
+        .hero h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .status {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .status.offline {
+            background: #f44336;
+        }
+        
+        section {
+            background: white;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        section h2 {
+            color: #667eea;
+            margin-bottom: 2rem;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 1rem;
+        }
+        
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .team-group {
+            background: #f9f9f9;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .team-group h3 {
+            color: #764ba2;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .team-member {
+            background: white;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            text-align: center;
+        }
+        
+        .team-member img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-member-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .activities {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .activity-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .activity-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .activity-card p {
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+        
+        .activity-card a {
+            color: white;
+            text-decoration: none;
+            border-bottom: 2px solid white;
+            transition: border-color 0.3s;
+        }
+        
+        .activity-card a:hover {
+            border-bottom-color: #ffeb3b;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .contact-item {
+            background: #f0f0f0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .contact-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        .pricing {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .price-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            text-align: center;
+        }
+        
+        .price-card strong {
+            font-size: 1.2rem;
+            color: #667eea;
+        }
+        
+        .faq {
+            margin: 2rem 0;
+        }
+        
+        .faq-item {
+            background: #f9f9f9;
+            margin: 1rem 0;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .faq-item strong {
+            color: #764ba2;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        
+        footer {
+            background: #333;
+            color: white;
+            padding: 2rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        footer a {
+            color: #667eea;
+            text-decoration: none;
+            margin: 0 1rem;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background 0.3s;
+            margin: 0.5rem;
+        }
+        
+        .button:hover {
+            background: #764ba2;
+        }
+        
+        .button.secondary {
+            background: #764ba2;
+        }
+        
+        .button.secondary:hover {
+            background: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⛏️ KuchaCraft</h1>
+        <p>Azərbaycanda Minecraft Komünü</p>
+    </header>
+    
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#about">Haqqımızda</a></li>
+                <li><a href="#team">Komanda</a></li>
+                <li><a href="#activities">Fəaliyyətlər</a></li>
+                <li><a href="#store">Mağaza</a></li>
+                <li><a href="#contact">Əlaqə</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div class="container">
+        <!-- HERO SECTION -->
+        <section class="hero">
+            <h2>Server Statusu</h2>
+            <p>
+                <span class="status">🟢 Server Onlayn - 48 Oyunçu Online</span>
+            </p>
+            <p>Survival modunda cəsarətli macəralara hazır olun!</p>
+            <a href="#" class="button">Servere Qoşul</a>
+        </section>
+        
+        <!-- ABOUT SECTION -->
+        <section id="about">
+            <h2>Haqqımızda</h2>
+            <p><strong>KuchaCraft Haqqında:</strong> Azərbaycanda oyunçular üçün hazırlanmış dinamik Minecraft komünüdür.</p>
+            <p><strong>Missiyamız:</strong> KuchaCraft komandası oyunçular üçün təhlükəsiz, aktiv və ədalətli server mühiti yaratmaq üçün hər gün çalışır.</p>
+            <p style="margin-top: 1rem;"><strong>Təsis Tarixi:</strong> 10.03.2026</p>
+        </section>
+        
+        <!-- TEAM SECTION -->
+        <section id="team">
+            <h2>Komanda</h2>
+            
+            <div class="team-container">
+                <!-- Founder -->
+                <div class="team-group">
+                    <h3>👑 Founder</h3>
+                    <div class="team-member">
+                        <img src="https://cdn.discordapp.com/avatars/426387978139467807/2bf68e89cad29531657f0873a27828cd.png?size=256" alt="Qaqazzi">
+                        <div class="team-member-name">Qaqazzi</div>
+                        <small>Discord ID: 426387978139467807</small>
+                    </div>
+                </div>
+                
+                <!-- Admin -->
+                <div class="team-group">
+                    <h3>🛡️ Admin</h3>
+                    <div class="team-member">
+                        <img src="https://cdn.discordapp.com/avatars/684290298020757551/dd298790442d25815369a76bee9a79aa.png?size=256" alt="Syloxs">
+                        <div class="team-member-name">Syloxs</div>
+                        <small>Discord ID: 684290298020757551</small>
+                    </div>
+                </div>
+                
+                <!-- Moderators -->
+                <div class="team-group">
+                    <h3>⚔️ Moderator</h3>
+                    <div class="team-member">
+                        <img src="https://cdn.discordapp.com/avatars/941359920543072336/890222834ba502b740714e5f03540659.png?size=256" alt="Kyoo">
+                        <div class="team-member-name">Kyoo</div>
+                        <small>Discord ID: 941359920543072336</small>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://cdn.discordapp.com/avatars/764508211947503626/7183708838b4ac090c698cd1cfea8d48.png?size=256" alt="Mirze0x01">
+                        <div class="team-member-name">Mirze0x01</div>
+                        <small>Discord ID: 764508211947503626</small>
+                    </div>
+                </div>
+                
+                <!-- Developers -->
+                <div class="team-group">
+                    <h3>💻 Developer</h3>
+                    <div class="team-member">
+                        <img src="https://cdn.discordapp.com/avatars/882693143340912720/da5085bd8f33599de59bc86bf6f58629.png?size=256" alt="Agayev">
+                        <div class="team-member-name">Agayev</div>
+                        <small>Discord ID: 882693143340912720</small>
+                    </div>
+                    <div class="team-member">
+                        <img src="https://cdn.discordapp.com/avatars/1339672444566507520/4bdce81be80a081b190f4b3abdb9fc28.png?size=256" alt="Liberta">
+                        <div class="team-member-name">Liberta</div>
+                        <small>Discord ID: 1339672444566507520</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ACTIVITIES SECTION -->
+        <section id="activities">
+            <h2>Fəaliyyət Sahələri</h2>
+            <div class="activities">
+                <div class="activity-card">
+                    <h3>🏠 Estate</h3>
+                    <p><strong>Daşınmaz əmlak</strong></p>
+                    <p>Daşınmaz əmlakların ən son satışı burdadır</p>
+                    <a href="https://bina.az/agentlikler/kucha-estate">Daha ətraflı</a>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>🎵 Label</h3>
+                    <p><strong>Musiqi label</strong></p>
+                    <p>Yeni treklər, artist layihələri və rəsmi musiqi buraxılışları</p>
+                    <a href="https://www.youtube.com/@kuchastudio">YouTube Kanalı</a>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>🖤 Tattoo</h3>
+                    <p><strong>Tattoo dizayn</strong></p>
+                    <p>Kreativ eskizlər və fərdi üslubda peşəkar tattoo işləri</p>
+                    <a href="https://www.instagram.com/kuchatattoos/">Instagram</a>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>🎙️ Studio</h3>
+                    <p><strong>Səs yazma studiyası</strong></p>
+                    <p>Vokal yazılışı, miks/mastering və professional audio prodakşn</p>
+                    <a href="https://www.instagram.com/kuchastudio/">Instagram</a>
+                </div>
+                
+                <div class="activity-card">
+                    <h3>✈️ Travel</h3>
+                    <p><strong>Səyahət və turlar</strong></p>
+                    <p>Kucha Travel ilə planlı və rahat səyahət paketləri</p>
+                    <a href="https://www.instagram.com/kuchatravel/">Instagram</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- STORE SECTION -->
+        <section id="store">
+            <h2>Mağaza</h2>
+            <p style="margin-bottom: 2rem;"><strong>KuchaCoin (KC)</strong> ilə premium xidmətlər əldə edin!</p>
+            
+            <div class="pricing">
+                <div class="price-card">
+                    <strong>1 AZN</strong>
+                    <p>=</p>
+                    <strong>100 KC</strong>
+                </div>
+                <div class="price-card">
+                    <strong>2 AZN</strong>
+                    <p>=</p>
+                    <strong>200 KC</strong>
+                </div>
+                <div class="price-card">
+                    <strong>3 AZN</strong>
+                    <p>=</p>
+                    <strong>300 KC</strong>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CONTACT SECTION -->
+        <section id="contact">
+            <h2>Əlaqə</h2>
+            <p style="margin-bottom: 2rem;">Bizimlə əlaqə saxlamaq üçün aşağıdakı məlumatlardan istifadə edin:</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>📞 Telefon</strong>
+                    <a href="tel:+994705778811">070 577 88 11</a>
+                </div>
+                <div class="contact-item">
+                    <strong>💬 WhatsApp</strong>
+                    <a href="https://wa.me/994705778811">070 577 88 11</a>
+                </div>
+                <div class="contact-item">
+                    <strong>📧 Email</strong>
+                    <a href="mailto:kuchastudio.az@gmail.com">kuchastudio.az@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <strong>📍 Ünvan</strong>
+                    Azərbaycan, Bakı, Yasamal
+                </div>
+                <div class="contact-item">
+                    <strong>⏰ İş Saatları</strong>
+                    7/24 Açıq
+                </div>
+                <div class="contact-item">
+                    <strong>🎮 Discord</strong>
+                    <a href="https://discord.com/invite/kuchacraft">Qrupumuza Qoşul</a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- FAQ SECTION -->
+        <section id="faq">
+            <h2>Tez-tez Verilən Suallar (FAQ)</h2>
+            
+            <div class="faq">
+                <div class="faq-item">
+                    <strong>❓ Ödəniş etdim, balans nə vaxt düşür?</strong>
+                    <p>Ödənişlər adətən saniyələr içində təsdiqlənir və balansınız anında artırılır.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <strong>❓ Server sistem tələbləri nələrdir?</strong>
+                    <p>Minecraft Java Edition və ya Bedrock Edition ilə oyunçu olmalısınız. Serverə bağlanmak üçün Minecraft yüklü olması yeterlidir.</p>
+                </div>
+                
+                <div class="faq-item">
+                    <strong>❓ Yeni oyunçu necə başlaya bilər?</strong>
+                    <p>Discord qrupumuza qoşulun, serverin IP ünvanını alın və Minecraft-da multi-player menüsündən serverə bağlanın.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <h3>KuchaCraft © 2026</h3>
+            <div class="footer-links">
+                <a href="#about">Haqqımızda</a>
+                <a href="/privacy">Məxfilik</a>
+                <a href="/terms">Şərtlər</a>
+                <a href="/contact">Əlaqə</a>
+                <a href="https://discord.com/invite/kuchacraft">Discord</a>
+            </div>
+            <p style="margin-top: 2rem; border-top: 1px solid #555; padding-top: 1rem;">
+                Kucha şirkətinin məhsulu • Təsis: 10.03.2026
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
